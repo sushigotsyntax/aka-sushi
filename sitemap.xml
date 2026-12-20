@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Hash-routed SPA: #/work, #/about etc. are fragments, not separate indexable URLs,
+     so the sitemap correctly lists only the canonical root. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sushigotsyntax.github.io/aka-sushi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
