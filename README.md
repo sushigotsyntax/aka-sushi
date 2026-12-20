@@ -6,16 +6,16 @@ Technical Systems Analyst · Banking, Payments & FinTech
 Analyst Test Engineer at Tieto Fintech, Pune · 3+ years in core banking · ISTQB CTFL.
 Requirements in. Systems that make sense out.
 
-## What's inside
+## What’s inside
 
 A multi-page portfolio in a single self-contained `index.html`:
 
 - **Home** — person-first intro, current-focus card, and doors to each section
-- **Work** — case studies: Lilium Bank (flagship project), Nine Lives Bookshelf, Pocket Server, The Lab
+- **Work** — case studies: Lilium Bank (flagship project), QAlytics, MXscope, Nine Lives Bookshelf, Pocket Server, The Lab
 - **Case studies** — problem, requirements, diagrams, architecture decisions, testing
 - **About + Systems** — real timeline, knowledge map (ISO 20022, SEPA, PSD2/Open Banking, REST APIs, Oracle PL/SQL, COBOL, testing), reading shelf
-- **Playground** — film dump, reading, writing, and Lily
-- **Contact** — email, LinkedIn, GitHub, Medium, and a downloadable resume (embedded in the page)
+- **Playground** — film dump, reading, the kitty planner, and Lily
+- **Contact** — email, LinkedIn, GitHub, Medium, and a downloadable résumé (embedded in the page)
 
 Signature details: Lily the cat drags every page transition in, Mini Manvi changes pose and outfit per page, headline reveals, handwritten write-ins, and mono type-ins — all static under `prefers-reduced-motion`.
 
@@ -30,13 +30,18 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-No build step. Fonts load from Google Fonts; everything else (images, character art, resume PDF) is embedded in the file.
+No build step. Fonts load from Google Fonts; everything else (images, character art, résumé PDF) is embedded in the file.
 
 ## Structure
 
 ```
 aka-sushi/
-├── index.html   # the whole site: markup, styles, scripts, embedded assets
+├── index.html      # markup and embedded assets
+├── css/styles.css  # stylesheet
+├── js/main.js      # routing, case studies, knowledge map
+├── og-image.png    # social preview image
+├── robots.txt
+├── sitemap.xml
 ├── README.md
 └── .gitignore
 ```
@@ -58,7 +63,7 @@ aka-sushi/
   handwritten (Caveat, embedded) / mono for paths and logs.
 - **Hash routing** (`#/work`, `#/case/lilium-bank`, …) keeps it a true
   multi-page feel on static hosting with no server rewrites.
-- **Assets are embedded as data URIs** (character art, photo, resume PDF)
+- **Assets are embedded as data URIs** (character art, photo, résumé PDF)
   so the confirmed version ships exactly as reviewed, with no broken
   relative links. Trade-off: larger HTML, accepted for a portfolio of
   this size; extract to `assets/` if it grows.

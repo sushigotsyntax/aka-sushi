@@ -15,7 +15,7 @@
       one:"A fictional universal bank — retail and business — designed requirements-first and database-first: accounts, ledger and payment flows modelled as one coherent system.",
       stack:"Python · Bottle · Jinja2 · Apache + mod_wsgi · Oracle PL/SQL · Redis · Docker · COBOL",
       diagram:["Customer","REST API","Validation","Oracle PL/SQL","Redis","Audit trail"],
-      problem:"Banking software fails in the seams: a payment validated after posting, an audit trail that can't reconstruct what happened, a duplicate submission that debits twice. Lilium Bank models those seams properly before features.",
+      problem:"Banking software fails in the seams: a payment validated after posting, an audit trail that can’t reconstruct what happened, a duplicate submission that debits twice. Lilium Bank models those seams properly before features.",
       requirements:["Validation before ledger posting, always","Idempotent payment submission","One correlation ID across API, ledger and audit","Integrity enforced in Oracle, not just app code","Synthetic data only"],
       decisions:["Schema and PL/SQL carry the invariants, so no client can bypass them","Legacy + modern on purpose — COBOL beside Python, like real banks","Structured JSON logs; every error has a reason code"],
       tests:["Duplicate keys, zero/negative amounts, missing IBAN","Settlement cut-off: queue with reason, never silently drop"],
@@ -27,7 +27,7 @@
       demo:"https://sushi-labs.onrender.com/qalytics",
       one:"QA analytics & test evidence: JUnit runs, defects and requirements traceability in — an explainable release-readiness gate out, plus learning notes for new testers.",
       stack:"Python (zero-dependency engine) · Bottle hosting · JUnit XML · CSV evidence · JSON + HTML reports",
-      diagram:["JUnit runs","Defects CSV","Traceability","Metrics + flaky tests","Release gate"],
+      diagram:["JUnit runs","Defects CSV","Traceability","Metrics + flaky tests","Release-readiness gate"],
       problem:"Dashboards show pass rates; release decisions need evidence. A green run with an open high-severity defect, an uncovered requirement, or missing defect data entirely should not read as \u201cready\u201d — and the verdict should say exactly why.",
       requirements:["Every gate rule reports observed value, threshold, outcome and reason","Missing evidence caps the verdict — missing is never treated as zero","Flaky tests, failure clusters and requirement coverage from the same evidence","Learning notes for new testers: fundamentals, test design, Jira, root-cause analysis"],
       decisions:["Explainable gate over a single health score — eight rules, no black box","Standard-library-only engine: nothing to install, nothing to break","Skipped tests excluded from pass rate and gated separately, honestly"],
@@ -43,21 +43,21 @@
       diagram:["pain.001 initiate","pacs.008 clear","pacs.002 status","pacs.009 cover","camt.053 statement"],
       problem:"The same message can be valid under one scheme and invalid under another, and the rulebooks keep moving — CBPR+ releases, EPC rulebook versions, postal-address deadlines. A validator that cannot name the rulebook it checked against is only half an answer.",
       requirements:["Seven message types across the lifecycle: initiation, clearing, status, cover, statements","Scheme profiles — generic, SEPA, SEPA Instant, cross-border — auto-detected or chosen","Every finding cites its rule and source rulebook, with a fix hint","A message guide: what each MX message is for, who sends it, its MT equivalent"],
-      decisions:["Documented business-rule subset, honestly scoped — not official XSD or scheme certification","Postal-address rules track the real timeline: hybrid live, unstructured removal deferred, so it warns instead of failing","Decimal control sums and IBAN mod-97 — money and identifiers checked exactly"],
+      decisions:["Documented business-rule subset, honestly scoped — not official XSD or scheme certification","Postal-address rules track the real timeline: hybrid is live, unstructured removal deferred, so it warns instead of failing","Decimal control sums and IBAN mod-97 — money and identifiers checked exactly"],
       tests:["95 automated tests across 53 rules, profiles and provenance output","Worked demo: one pacs.008 valid cross-border, invalid under SEPA — same message, different rulebook"],
       next:"Live demo at sushi-labs.onrender.com/mxscope — paste a message or pick a sample. Free-tier hosting, so the first load may take ~1 min to wake."
     },
     "nine-lives-bookshelf": {
       tab:"PROJECT 04", cls:"f-paper", title:"Nine Lives Bookshelf",
       status:"Completed build", statusCls:"built",
-      one:"A digital bookshelf of the physical books I own — photograph a cover, it finds the match, and tells me if it is already on my shelf. Live, with accounts.",
+      one:"A digital bookshelf of the physical books I own — photograph a cover — it finds the match, and tells me if it is already on my shelf. Live, with accounts.",
       stack:"HTML/CSS/JS · Python · FastAPI · SQLAlchemy · PostgreSQL · Docker · Automated tests",
       diagram:["Cover photo","OCR title/author","OpenLibrary match","Already owned?","My shelf"],
-      problem:"So many books at home that I could not remember what I already owned — and kept nearly buying duplicates. Nine Lives Bookshelf is the shelf, in my pocket: not a reader, not a status tracker, just \u201cdo I already own this?\u201d answered in seconds.",
-      requirements:["Cover photo resolves to title/author and the best catalogue match","Ownership check before adding — duplicates blocked by ISBN and by title+author","Per-user shelves: accounts, sessions, profile isolation"],
-      decisions:["OpenLibrary chosen deliberately over Google Books","OCR candidates ranked by title/author overlap, not first-result-wins","Free-tier deployment engineered honestly: Render + Neon Postgres, PWA install"],
-      tests:["19 automated tests: auth, duplicate guards, per-user isolation","OCR ranking checked against real cover readings"],
-      next:"Live at nine-lives-bookshelf.onrender.com. Next: password reset and closing registration to just me."
+      problem:"So many books at home that I could not remember what I already owned — and kept nearly buying duplicates. Nine Lives Bookshelf is the shelf, in my pocket: not a reader, not a status tracker, just \u201cDo I already own this?\u201d answered in seconds.",
+      requirements:["Cover photo resolves to title/author and the best catalogue match","Ownership check before adding — duplicates blocked by ISBN and by title + author","Per-user shelves: accounts, sessions, profile isolation"],
+      decisions:["OpenLibrary chosen deliberately over Google Books","OCR candidates ranked by title/author overlap, not first-result-wins","Language-aware search with edition-level results, so the copy I own is the copy I find","Free-tier deployment engineered honestly: Render + Neon Postgres persistence, Brevo password-reset email, PWA install"],
+      tests:["27 automated tests: auth, password reset, duplicate guards, per-user isolation","OCR ranking checked against real cover readings"],
+      next:"Live at nine-lives-bookshelf.onrender.com. Next: trimming the leftover CSS theme layer and richer shelf views."
     },
     "pocket-server": {
       tab:"PROJECT 05", cls:"f-pocket", title:"Pocket Server",
@@ -212,7 +212,7 @@
   /* router */
   var views = { home:"view-home", work:"view-work", case:"view-case",
                 about:"view-about", playground:"view-playground", contact:"view-contact" };
-  var titles = { home:"Manvi Singh — Technical Systems Analyst · Banking, Payments & FinTech",
+  var titles = { home:"Manvi Singh (aka Sushi) — Technical Systems Analyst · Banking, Payments & FinTech",
     work:"Work — case studies · Manvi Singh", about:"About + Systems · Manvi Singh",
     playground:"Playground · Manvi Singh", contact:"Contact · Manvi Singh" };
   var currentPage = null, dragToken = 0;
@@ -328,8 +328,8 @@
     {name:"Core banking", domain:"banking", label:"Banking & payments", blurb:"Accounts, balances and the invariants that keep them honest — the layer every payment eventually answers to.", proof:"→ Lilium Bank case study", href:"#/case/lilium-bank"},
     {name:"Payments", domain:"banking", label:"Banking & payments", blurb:"Initiation → validation → posting → settlement, traced by one correlation ID.", proof:"→ Lilium Bank payment flow", href:"#/case/lilium-bank"},
     {name:"ISO 20022", domain:"banking", label:"Banking & payments", blurb:"MX (the new standard) message structure and MT-to-MX field mapping — including where data is lost in translation.", proof:"→ The Lab: MT → MX", href:"#/case/lab"},
-    {name:"SEPA", domain:"banking", label:"Banking & payments", blurb:"Credit transfers, direct debits, Instant SEPA, cut-offs and calendar logic — tested at work, modelled precisely here.", proof:"→ The Lab: payment processing", href:"#/case/lab"},
-    {name:"PSD2 / Open Banking", domain:"banking", label:"Banking & payments", blurb:"Account and payment initiation (AIS/PIS), strong customer authentication (SCA) and consent journeys — where regulation becomes user experience.", proof:"→ The Lab: API integration", href:"#/case/lab"},
+    {name:"SEPA", domain:"banking", label:"Banking & payments", blurb:"Credit transfers, direct debits, SEPA Instant, cut-offs and calendar logic — tested at work, modelled precisely here.", proof:"→ The Lab: payment processing", href:"#/case/lab"},
+    {name:"PSD2 / Open Banking", domain:"banking", label:"Banking & payments", blurb:"Account information and payment initiation services (AIS/PIS), strong customer authentication (SCA) and consent journeys — where regulation becomes user experience.", proof:"→ The Lab: API integration", href:"#/case/lab"},
     {name:"REST APIs", domain:"systems", label:"Systems & data", blurb:"Resource design, idempotency, error contracts and audit-friendly responses.", proof:"→ Nine Lives Bookshelf + Lilium Bank", href:"#/work"},
     {name:"Oracle PL/SQL", domain:"systems", label:"Systems & data", blurb:"Integrity in the database itself: constraints and procedures as guardrails.", proof:"→ Lilium Bank data layer", href:"#/case/lilium-bank"},
     {name:"COBOL", domain:"systems", label:"Systems & data", blurb:"Reading the legacy layer modern banking still runs on — batch logic, records, interfaces.", proof:"→ Lilium Bank legacy layer", href:"#/case/lilium-bank"},
