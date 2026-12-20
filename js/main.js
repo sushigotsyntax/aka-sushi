@@ -21,17 +21,17 @@
       tests:["Duplicate keys, zero/negative amounts, missing IBAN","Settlement cut-off: queue with reason, never silently drop"],
       next:"Payment initiation end to end — requirement, sequence diagram, API, ledger posting, audit reconstruction — the spine every other flow hangs from."
     },
-    "paperbloom": {
-      tab:"PROJECT 02", cls:"f-paper", title:"Paperbloom",
+    "nine-lives-bookshelf": {
+      tab:"PROJECT 02", cls:"f-paper", title:"Nine Lives Bookshelf",
       status:"Completed build", statusCls:"built",
-      one:"A personal library app — ISBN scanning, discovery, reading stats, profiles — in a dark, cozy floral design.",
+      one:"A digital bookshelf of the physical books I own — photograph a cover, it finds the match, and tells me if it is already on my shelf. Live, with accounts.",
       stack:"HTML/CSS/JS · Python · FastAPI · SQLAlchemy · PostgreSQL · Docker · Automated tests",
-      diagram:["Scan ISBN","OpenLibrary API","Library DB","Reading stats"],
-      problem:"A reading life scattered across shelves and screenshots. Paperbloom makes it one system: scan, shelve, discover, and see your own reading as data.",
-      requirements:["ISBN scan resolves to clean metadata","Multi-user profiles modelled before they were built","Reading stats defined as data, not decoration"],
-      decisions:["OpenLibrary chosen deliberately over Google Books","Full-stack with tests and Docker from the start"],
-      tests:["Metadata edge cases: missing covers, duplicate editions","Profile isolation between users"],
-      next:"The ISBN-scan flow: camera to catalogue in one motion, with metadata fallbacks for the books the internet forgot."
+      diagram:["Cover photo","OCR title/author","OpenLibrary match","Already owned?","My shelf"],
+      problem:"So many books at home that I could not remember what I already owned — and kept nearly buying duplicates. Nine Lives Bookshelf is the shelf, in my pocket: not a reader, not a status tracker, just \u201cdo I already own this?\u201d answered in seconds.",
+      requirements:["Cover photo resolves to title/author and the best catalogue match","Ownership check before adding — duplicates blocked by ISBN and by title+author","Per-user shelves: accounts, sessions, profile isolation"],
+      decisions:["OpenLibrary chosen deliberately over Google Books","OCR candidates ranked by title/author overlap, not first-result-wins","Free-tier deployment engineered honestly: Render + Neon Postgres, PWA install"],
+      tests:["19 automated tests: auth, duplicate guards, per-user isolation","OCR ranking checked against real cover readings"],
+      next:"Live at nine-lives-bookshelf.onrender.com. Next: password reset and closing registration to just me."
     },
     "pocket-server": {
       tab:"PROJECT 03", cls:"f-pocket", title:"Pocket Server",
@@ -58,7 +58,7 @@
       next:"MT-to-MX field mapping, lossy fields highlighted — exactly where migrations quietly break."
     }
   };
-  var ORDER = ["lilium-bank","paperbloom","pocket-server","lab"];
+  var ORDER = ["lilium-bank","nine-lives-bookshelf","pocket-server","lab"];
 
   /* build folder cards on Work page */
   var list = document.getElementById("folderList");
@@ -300,7 +300,7 @@
     {name:"ISO 20022", domain:"banking", label:"Banking & payments", blurb:"MX (the new standard) message structure and MT-to-MX field mapping — including where data is lost in translation.", proof:"→ The Lab: MT → MX", href:"#/case/lab"},
     {name:"SEPA", domain:"banking", label:"Banking & payments", blurb:"Credit transfers, direct debits, Instant SEPA, cut-offs and calendar logic — tested at work, modelled precisely here.", proof:"→ The Lab: payment processing", href:"#/case/lab"},
     {name:"PSD2 / Open Banking", domain:"banking", label:"Banking & payments", blurb:"Account and payment initiation (AIS/PIS), strong customer authentication (SCA) and consent journeys — where regulation becomes user experience.", proof:"→ The Lab: API integration", href:"#/case/lab"},
-    {name:"REST APIs", domain:"systems", label:"Systems & data", blurb:"Resource design, idempotency, error contracts and audit-friendly responses.", proof:"→ Paperbloom + Lilium Bank", href:"#/work"},
+    {name:"REST APIs", domain:"systems", label:"Systems & data", blurb:"Resource design, idempotency, error contracts and audit-friendly responses.", proof:"→ Nine Lives Bookshelf + Lilium Bank", href:"#/work"},
     {name:"Oracle PL/SQL", domain:"systems", label:"Systems & data", blurb:"Integrity in the database itself: constraints and procedures as guardrails.", proof:"→ Lilium Bank data layer", href:"#/case/lilium-bank"},
     {name:"COBOL", domain:"systems", label:"Systems & data", blurb:"Reading the legacy layer modern banking still runs on — batch logic, records, interfaces.", proof:"→ Lilium Bank legacy layer", href:"#/case/lilium-bank"},
     {name:"Testing", domain:"quality", label:"Quality", blurb:"ISTQB CTFL (2024). The habit underneath everything here: ask what breaks before users find out.", proof:"→ every case study", href:"#/work"}
