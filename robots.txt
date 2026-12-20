@@ -1,0 +1,5 @@
+# aka-sushi — Manvi Singh (aka Sushi) portfolio
+User-agent: *
+Allow: /
+
+Sitemap: https://sushigotsyntax.github.io/aka-sushi/sitemap.xml
