@@ -21,8 +21,34 @@
       tests:["Duplicate keys, zero/negative amounts, missing IBAN","Settlement cut-off: queue with reason, never silently drop"],
       next:"Payment initiation end to end — requirement, sequence diagram, API, ledger posting, audit reconstruction — the spine every other flow hangs from."
     },
+    "qalytics": {
+      tab:"PROJECT 02 · LIVE DEMO", cls:"f-qalytics", title:"QAlytics",
+      status:"Live demo", statusCls:"built",
+      demo:"https://sushi-labs.onrender.com/qalytics",
+      one:"QA analytics & test evidence: JUnit runs, defects and requirements traceability in — an explainable release-readiness gate out, plus learning notes for new testers.",
+      stack:"Python (zero-dependency engine) · Bottle hosting · JUnit XML · CSV evidence · JSON + HTML reports",
+      diagram:["JUnit runs","Defects CSV","Traceability","Metrics + flaky tests","Release gate"],
+      problem:"Dashboards show pass rates; release decisions need evidence. A green run with an open high-severity defect, an uncovered requirement, or missing defect data entirely should not read as \u201cready\u201d — and the verdict should say exactly why.",
+      requirements:["Every gate rule reports observed value, threshold, outcome and reason","Missing evidence caps the verdict — missing is never treated as zero","Flaky tests, failure clusters and requirement coverage from the same evidence","Learning notes for new testers: fundamentals, test design, Jira, root-cause analysis"],
+      decisions:["Explainable gate over a single health score — eight rules, no black box","Standard-library-only engine: nothing to install, nothing to break","Skipped tests excluded from pass rate and gated separately, honestly"],
+      tests:["59 automated tests over ingest, metrics, gate rules and report output","Sample evidence set with a worked CONDITIONAL verdict, flaky tests and an uncovered requirement"],
+      next:"Live demo at sushi-labs.onrender.com/qalytics — upload evidence or run the sample set. Free-tier hosting, so the first load may take ~1 min to wake."
+    },
+    "mxscope": {
+      tab:"PROJECT 03 · LIVE DEMO", cls:"f-mxscope", title:"MXscope",
+      status:"Live demo", statusCls:"built",
+      demo:"https://sushi-labs.onrender.com/mxscope",
+      one:"An ISO 20022 MX validator for seven message types — pain, pacs and camt — with scheme profiles and rulebook provenance on every finding.",
+      stack:"Python (zero-dependency engine) · Bottle hosting · ISO 20022 · SEPA / SEPA Instant / SWIFT CBPR+",
+      diagram:["pain.001 initiate","pacs.008 clear","pacs.002 status","pacs.009 cover","camt.053 statement"],
+      problem:"The same message can be valid under one scheme and invalid under another, and the rulebooks keep moving — CBPR+ releases, EPC rulebook versions, postal-address deadlines. A validator that cannot name the rulebook it checked against is only half an answer.",
+      requirements:["Seven message types across the lifecycle: initiation, clearing, status, cover, statements","Scheme profiles — generic, SEPA, SEPA Instant, cross-border — auto-detected or chosen","Every finding cites its rule and source rulebook, with a fix hint","A message guide: what each MX message is for, who sends it, its MT equivalent"],
+      decisions:["Documented business-rule subset, honestly scoped — not official XSD or scheme certification","Postal-address rules track the real timeline: hybrid live, unstructured removal deferred, so it warns instead of failing","Decimal control sums and IBAN mod-97 — money and identifiers checked exactly"],
+      tests:["95 automated tests across 53 rules, profiles and provenance output","Worked demo: one pacs.008 valid cross-border, invalid under SEPA — same message, different rulebook"],
+      next:"Live demo at sushi-labs.onrender.com/mxscope — paste a message or pick a sample. Free-tier hosting, so the first load may take ~1 min to wake."
+    },
     "nine-lives-bookshelf": {
-      tab:"PROJECT 02", cls:"f-paper", title:"Nine Lives Bookshelf",
+      tab:"PROJECT 04", cls:"f-paper", title:"Nine Lives Bookshelf",
       status:"Completed build", statusCls:"built",
       one:"A digital bookshelf of the physical books I own — photograph a cover, it finds the match, and tells me if it is already on my shelf. Live, with accounts.",
       stack:"HTML/CSS/JS · Python · FastAPI · SQLAlchemy · PostgreSQL · Docker · Automated tests",
@@ -34,7 +60,7 @@
       next:"Live at nine-lives-bookshelf.onrender.com. Next: password reset and closing registration to just me."
     },
     "pocket-server": {
-      tab:"PROJECT 03", cls:"f-pocket", title:"Pocket Server",
+      tab:"PROJECT 05", cls:"f-pocket", title:"Pocket Server",
       status:"Homelab system", statusCls:"homelab",
       one:"A personal homelab on a Motorola Moto G60 in Termux — Python/Bottle services with a dashboard, monitoring and ops controls, run like production in miniature.",
       stack:"Python · Bottle · Termux · Monitoring · Ops controls",
@@ -46,7 +72,7 @@
       next:"Observability: health checks, restart recovery, and alerting that signals real failures — never noise."
     },
     "lab": {
-      tab:"PROJECT 04", cls:"f-lab", title:"The Lab",
+      tab:"PROJECT 06", cls:"f-lab", title:"The Lab",
       status:"Experiment series", statusCls:"lab",
       one:"A series of focused experiments — message mapping, API integration, repayment logic — each scoped tightly and documented as a standalone artefact.",
       stack:"ISO 20022 · SEPA · PSD2 · APIs · QA analytics",
@@ -58,7 +84,7 @@
       next:"MT-to-MX field mapping, lossy fields highlighted — exactly where migrations quietly break."
     }
   };
-  var ORDER = ["lilium-bank","nine-lives-bookshelf","pocket-server","lab"];
+  var ORDER = ["lilium-bank","qalytics","mxscope","nine-lives-bookshelf","pocket-server","lab"];
 
   /* build folder cards on Work page */
   var list = document.getElementById("folderList");
@@ -73,7 +99,10 @@
       "<h3>"+c.title+"</h3><p class=\"one-liner\">"+c.one+"</p>" +
       "<div class=\"mini-diagram\">"+diagram+"</div>" +
       "<span class=\"stack\">"+c.stack+"</span>" +
-      "<a class=\"btn primary\" href=\"#/case/"+id+"\" aria-label=\"Open the "+c.title+" case study\">Open case study <span class=\"arr\" aria-hidden=\"true\">→</span></a>";
+      "<div class=\"folder-actions\">" +
+      (c.demo ? "<a class=\"btn primary\" href=\""+c.demo+"\" target=\"_blank\" rel=\"noopener\" aria-label=\"Open the "+c.title+" live demo (opens in a new tab)\">Live demo <span class=\"arr\" aria-hidden=\"true\">↗</span></a>" : "") +
+      "<a class=\"btn "+(c.demo ? "ghost" : "primary")+"\" href=\"#/case/"+id+"\" aria-label=\"Open the "+c.title+" case study\">Open case study <span class=\"arr\" aria-hidden=\"true\">→</span></a></div>" +
+      (c.demo ? "<p class=\"demo-note\">free-tier hosting — first load may take ~1 min to wake</p>" : "");
     list.appendChild(art);
   });
 
@@ -90,6 +119,7 @@
         "<h2 id=\"case-h\">"+c.title+"</h2>" +
         "<p class=\"sub\">"+c.one+"</p>" +
         "<p style=\"margin-top:1.2rem\"><span class=\"status-pill "+c.statusCls+"\">"+c.status+"</span></p>" +
+        (c.demo ? "<p class=\"folder-actions\" style=\"margin-top:1.2rem\"><a class=\"btn primary\" href=\""+c.demo+"\" target=\"_blank\" rel=\"noopener\">Live demo <span class=\"arr\" aria-hidden=\"true\">↗</span></a></p><p class=\"demo-note\">free-tier hosting — first load may take ~1 min to wake</p>" : "") +
         "<span class=\"stack\" style=\"margin-top:1rem\">"+c.stack+"</span>" +
         "<div class=\"mini-diagram\">"+diagram+"</div>" +
       "</div>" +

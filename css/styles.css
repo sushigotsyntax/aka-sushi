@@ -167,6 +167,9 @@ h1{font-size:clamp(2.4rem,5.2vw,4.15rem);font-weight:900;margin:1.3rem 0}
   border-bottom:none;border-radius:12px 22px 0 0;background:var(--lav-soft);transition:transform .3s var(--spring);white-space:nowrap}
 .folder:hover .tab-label{transform:translateY(-4px)}
 .f-paper .tab-label{background:var(--pink-soft)} .f-pocket .tab-label{background:var(--mint-soft)} .f-lab .tab-label{background:var(--butter)}
+.f-qalytics .tab-label{background:var(--mint-soft)} .f-mxscope .tab-label{background:var(--lav-soft)}
+.folder-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin:0}
+.demo-note{font-family:var(--mono);font-size:.72rem;opacity:.7;margin:.8rem 0 0}
 .folder h3{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:850;margin:.7rem 0 .6rem}
 .folder .one-liner{margin:0 0 1.2rem;max-width:38rem;font-size:1.05rem}
 .stack{font-family:var(--mono);font-size:.8rem;opacity:.78;display:block;margin-bottom:1.5rem;overflow-wrap:anywhere}
