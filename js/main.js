@@ -22,7 +22,7 @@
       next:"Payment initiation end to end — requirement, sequence diagram, API, ledger posting, audit reconstruction — the spine every other flow hangs from."
     },
     "qalytics": {
-      tab:"PROJECT 02 · LIVE DEMO", cls:"f-qalytics", title:"QAlytics",
+      tab:"PROJECT 02 · LIVE DEMO", cls:"f-qalytics", title:"QAlytics", logo:"assets/qalytics-logo.svg",
       status:"Live demo", statusCls:"built",
       demo:"https://sushi-labs.onrender.com/qalytics",
       code:"https://github.com/sushigotsyntax/QAlytics",
@@ -36,7 +36,7 @@
       next:"Live demo at sushi-labs.onrender.com/qalytics — upload evidence or run the sample set. Free-tier hosting, so the first load may take ~1 min to wake."
     },
     "mxscope": {
-      tab:"PROJECT 03 · LIVE DEMO", cls:"f-mxscope", title:"MXscope",
+      tab:"PROJECT 03 · LIVE DEMO", cls:"f-mxscope", title:"MXscope", logo:"assets/mxscope-logo.svg",
       status:"Live demo", statusCls:"built",
       demo:"https://sushi-labs.onrender.com/mxscope",
       code:"https://github.com/sushigotsyntax/mxscope",
@@ -49,8 +49,22 @@
       tests:["95 automated tests across 53 rules, profiles and provenance output","Worked demo: one pacs.008 valid cross-border, invalid under SEPA — same message, different rulebook"],
       next:"Live demo at sushi-labs.onrender.com/mxscope — paste a message or pick a sample. Free-tier hosting, so the first load may take ~1 min to wake."
     },
+    "bankapiscope": {
+      tab:"PROJECT 04 · LIVE DEMO", cls:"f-bankapiscope", title:"BankApiScope", logo:"assets/bankapiscope-logo.svg",
+      status:"Live demo", statusCls:"built",
+      demo:"https://sushi-labs.onrender.com/bankapiscope",
+      code:"https://github.com/sushigotsyntax/BankApiScope",
+      one:"Banking API testing for PSD2 / Open Banking: consent, SCA, AIS and PIS flows exercised end to end against a mock bank — Lilium Bank, fictional BIC LILMDEFFXXX — plus learning notes with real-world explanations.",
+      stack:"Python · pytest · PSD2 / Open Banking · Berlin Group-flavoured mock ASPSP · OpenAPI",
+      diagram:["TPP auth","Consent","SCA approve / deny","AIS accounts","PIS payment + status"],
+      problem:"Open Banking failures live in the flow, not the endpoint: a consent that expired, SCA denied, an AIS token used to initiate a payment, a retried request that debits twice. You cannot practise those against a real bank — so BankApiScope ships the bank.",
+      requirements:["Consent lifecycle and SCA simulation, approve and deny paths both first-class","AIS accounts, balances and paginated transactions; PIS initiation through to status","Idempotency keys: a replay returns the original payment, never a second debit","Structured Berlin Group-style errors with codes a tester can assert on","Learning notes: PSD2, consent and SCA, AIS, PIS, negative and contract testing"],
+      decisions:["Honestly scoped mock — Berlin Group-inspired, not conformant; no mTLS/QWAC or request signing, and the docs say so","The mock bank is Lilium Bank (fictional BIC LILMDEFFXXX), so the trio shares one world","Test evidence emits JUnit XML that QAlytics can ingest — the tools connect"],
+      tests:["40 automated tests: happy paths, negative/security matrix, idempotency and OpenAPI contract checks","Guided demo shows real request/response JSON at every step, including the failure paths"],
+      next:"Live demo at sushi-labs.onrender.com/bankapiscope — run the consent-to-payment flow, then deny SCA and watch it refuse. Free-tier hosting, so the first load may take ~1 min to wake."
+    },
     "nine-lives-bookshelf": {
-      tab:"PROJECT 04", cls:"f-paper", title:"Nine Lives Bookshelf",
+      tab:"PROJECT 05", cls:"f-paper", title:"Nine Lives Bookshelf",
       status:"Live app", statusCls:"built",
       demo:"https://nine-lives-bookshelf.onrender.com",
       code:"https://github.com/sushigotsyntax/nine-lives-bookshelf",
@@ -64,7 +78,7 @@
       next:"Live at nine-lives-bookshelf.onrender.com — create an account and shelve a book by cover photo. Free-tier hosting, so the first load may take ~1 min to wake. Next: trimming the leftover CSS theme layer and richer shelf views."
     },
     "pocket-server": {
-      tab:"PROJECT 05", cls:"f-pocket", title:"Pocket Server",
+      tab:"PROJECT 06", cls:"f-pocket", title:"Pocket Server",
       status:"Homelab system", statusCls:"homelab",
       one:"A personal homelab on a Motorola Moto G60 in Termux — Python/Bottle services with a dashboard, monitoring and ops controls, run like production in miniature.",
       stack:"Python · Bottle · Termux · Monitoring · Ops controls",
@@ -76,7 +90,7 @@
       next:"Observability: health checks, restart recovery, and alerting that signals real failures — never noise."
     },
     "lab": {
-      tab:"PROJECT 06", cls:"f-lab", title:"The Lab",
+      tab:"PROJECT 07", cls:"f-lab", title:"The Lab",
       status:"Experiment series", statusCls:"lab",
       one:"A series of focused experiments — message mapping, API integration, repayment logic — each scoped tightly and documented as a standalone artefact.",
       stack:"ISO 20022 · SEPA · PSD2 · APIs · QA analytics",
@@ -88,7 +102,7 @@
       next:"MT-to-MX field mapping, lossy fields highlighted — exactly where migrations quietly break."
     }
   };
-  var ORDER = ["lilium-bank","qalytics","mxscope","nine-lives-bookshelf","pocket-server","lab"];
+  var ORDER = ["lilium-bank","qalytics","mxscope","bankapiscope","nine-lives-bookshelf","pocket-server","lab"];
 
   /* build folder cards on Work page */
   var list = document.getElementById("folderList");
@@ -100,6 +114,7 @@
     art.innerHTML =
       "<span class=\"tab-label\">"+c.tab+"</span>" +
       "<span class=\"status-pill "+c.statusCls+"\">"+c.status+"</span>" +
+      (c.logo ? "<img class=\"case-logo\" src=\""+c.logo+"\" alt=\""+c.title+" logo\" width=\"56\" height=\"56\" loading=\"lazy\">" : "") +
       "<h3>"+c.title+"</h3><p class=\"one-liner\">"+c.one+"</p>" +
       "<div class=\"mini-diagram\">"+diagram+"</div>" +
       "<span class=\"stack\">"+c.stack+"</span>" +
@@ -121,6 +136,7 @@
       "<a class=\"back-link\" href=\"#/work\">← all case studies</a>" +
       "<div class=\"page-head case-head\" style=\"padding-top:1.2rem\"><div>" +
         "<p class=\"label\">"+c.tab+"</p>" +
+        (c.logo ? "<img class=\"case-logo case-logo-lg\" src=\""+c.logo+"\" alt=\""+c.title+" logo\" width=\"72\" height=\"72\">" : "") +
         "<h2 id=\"case-h\">"+c.title+"</h2>" +
         "<p class=\"sub\">"+c.one+"</p>" +
         "<p style=\"margin-top:1.2rem\"><span class=\"status-pill "+c.statusCls+"\">"+c.status+"</span></p>" +

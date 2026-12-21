@@ -11,7 +11,7 @@ Requirements in. Systems that make sense out.
 A multi-page portfolio in a single self-contained `index.html`:
 
 - **Home** — person-first intro, current-focus card, and doors to each section
-- **Work** — case studies: Lilium Bank (flagship project), QAlytics, MXscope, Nine Lives Bookshelf, Pocket Server, The Lab
+- **Work** — case studies: Lilium Bank (flagship project), QAlytics, MXscope, BankApiScope, Nine Lives Bookshelf, Pocket Server, The Lab
 - **Case studies** — problem, requirements, diagrams, architecture decisions, testing
 - **About + Systems** — real timeline, knowledge map (ISO 20022, SEPA, PSD2/Open Banking, REST APIs, Oracle PL/SQL, COBOL, testing), reading shelf
 - **Playground** — film dump, reading, the kitty planner, and Lily
