@@ -25,6 +25,7 @@
       tab:"PROJECT 02 · LIVE DEMO", cls:"f-qalytics", title:"QAlytics",
       status:"Live demo", statusCls:"built",
       demo:"https://sushi-labs.onrender.com/qalytics",
+      code:"https://github.com/sushigotsyntax/QAlytics",
       one:"QA analytics & test evidence: JUnit runs, defects and requirements traceability in — an explainable release-readiness gate out, plus learning notes for new testers.",
       stack:"Python (zero-dependency engine) · Bottle hosting · JUnit XML · CSV evidence · JSON + HTML reports",
       diagram:["JUnit runs","Defects CSV","Traceability","Metrics + flaky tests","Release-readiness gate"],
@@ -38,6 +39,7 @@
       tab:"PROJECT 03 · LIVE DEMO", cls:"f-mxscope", title:"MXscope",
       status:"Live demo", statusCls:"built",
       demo:"https://sushi-labs.onrender.com/mxscope",
+      code:"https://github.com/sushigotsyntax/mxscope",
       one:"An ISO 20022 MX validator for seven message types — pain, pacs and camt — with scheme profiles and rulebook provenance on every finding.",
       stack:"Python (zero-dependency engine) · Bottle hosting · ISO 20022 · SEPA / SEPA Instant / SWIFT CBPR+",
       diagram:["pain.001 initiate","pacs.008 clear","pacs.002 status","pacs.009 cover","camt.053 statement"],
@@ -101,6 +103,7 @@
       "<span class=\"stack\">"+c.stack+"</span>" +
       "<div class=\"folder-actions\">" +
       (c.demo ? "<a class=\"btn primary\" href=\""+c.demo+"\" target=\"_blank\" rel=\"noopener\" aria-label=\"Open the "+c.title+" live demo (opens in a new tab)\">Live demo <span class=\"arr\" aria-hidden=\"true\">↗</span></a>" : "") +
+      (c.code ? "<a class=\"btn ghost\" href=\""+c.code+"\" target=\"_blank\" rel=\"noopener\" aria-label=\"View the "+c.title+" source code on GitHub (opens in a new tab)\">GitHub <span class=\"arr\" aria-hidden=\"true\">↗</span></a>" : "") +
       "<a class=\"btn "+(c.demo ? "ghost" : "primary")+"\" href=\"#/case/"+id+"\" aria-label=\"Open the "+c.title+" case study\">Open case study <span class=\"arr\" aria-hidden=\"true\">→</span></a></div>" +
       (c.demo ? "<p class=\"demo-note\">free-tier hosting — first load may take ~1 min to wake</p>" : "");
     list.appendChild(art);
@@ -119,7 +122,7 @@
         "<h2 id=\"case-h\">"+c.title+"</h2>" +
         "<p class=\"sub\">"+c.one+"</p>" +
         "<p style=\"margin-top:1.2rem\"><span class=\"status-pill "+c.statusCls+"\">"+c.status+"</span></p>" +
-        (c.demo ? "<p class=\"folder-actions\" style=\"margin-top:1.2rem\"><a class=\"btn primary\" href=\""+c.demo+"\" target=\"_blank\" rel=\"noopener\">Live demo <span class=\"arr\" aria-hidden=\"true\">↗</span></a></p><p class=\"demo-note\">free-tier hosting — first load may take ~1 min to wake</p>" : "") +
+        (c.demo ? "<p class=\"folder-actions\" style=\"margin-top:1.2rem\"><a class=\"btn primary\" href=\""+c.demo+"\" target=\"_blank\" rel=\"noopener\">Live demo <span class=\"arr\" aria-hidden=\"true\">↗</span></a>" + (c.code ? "<a class=\"btn ghost\" href=\""+c.code+"\" target=\"_blank\" rel=\"noopener\">GitHub <span class=\"arr\" aria-hidden=\"true\">↗</span></a>" : "") + "</p><p class=\"demo-note\">free-tier hosting — first load may take ~1 min to wake</p>" : "") +
         "<span class=\"stack\" style=\"margin-top:1rem\">"+c.stack+"</span>" +
         "<div class=\"mini-diagram\">"+diagram+"</div>" +
       "</div>" +
