@@ -75,3 +75,9 @@ aka-sushi/
 - **Content rules:** Manvi is the professional name, Sushi the signature;
   Lilium Bank is a project, never the site brand; synthetic data only;
   no invented metrics.
+
+## Licence
+
+Copyright (c) 2026 Manvi Singh. All rights reserved — public for viewing
+and evaluation; the design, content and artwork are not licensed for reuse.
+See [LICENSE](LICENSE).
