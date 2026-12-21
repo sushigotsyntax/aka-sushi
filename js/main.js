@@ -51,15 +51,16 @@
     },
     "nine-lives-bookshelf": {
       tab:"PROJECT 04", cls:"f-paper", title:"Nine Lives Bookshelf",
-      status:"Completed build", statusCls:"built",
+      status:"Live app", statusCls:"built",
+      demo:"https://nine-lives-bookshelf.onrender.com",
       one:"A digital bookshelf of the physical books I own — photograph a cover — it finds the match, and tells me if it is already on my shelf. Live, with accounts.",
       stack:"HTML/CSS/JS · Python · FastAPI · SQLAlchemy · PostgreSQL · Docker · Automated tests",
       diagram:["Cover photo","OCR title/author","OpenLibrary match","Already owned?","My shelf"],
       problem:"So many books at home that I could not remember what I already owned — and kept nearly buying duplicates. Nine Lives Bookshelf is the shelf, in my pocket: not a reader, not a status tracker, just \u201cDo I already own this?\u201d answered in seconds.",
       requirements:["Cover photo resolves to title/author and the best catalogue match","Ownership check before adding — duplicates blocked by ISBN and by title + author","Per-user shelves: accounts, sessions, profile isolation"],
       decisions:["OpenLibrary chosen deliberately over Google Books","OCR candidates ranked by title/author overlap, not first-result-wins","Language-aware search with edition-level results, so the copy I own is the copy I find","Free-tier deployment engineered honestly: Render + Neon Postgres persistence, Brevo password-reset email, PWA install"],
-      tests:["27 automated tests: auth, password reset, duplicate guards, per-user isolation","OCR ranking checked against real cover readings"],
-      next:"Live at nine-lives-bookshelf.onrender.com. Next: trimming the leftover CSS theme layer and richer shelf views."
+      tests:["31 automated tests: auth, password reset, duplicate guards, per-user isolation","OCR ranking checked against real cover readings"],
+      next:"Live at nine-lives-bookshelf.onrender.com — create an account and shelve a book by cover photo. Free-tier hosting, so the first load may take ~1 min to wake. Next: trimming the leftover CSS theme layer and richer shelf views."
     },
     "pocket-server": {
       tab:"PROJECT 05", cls:"f-pocket", title:"Pocket Server",
