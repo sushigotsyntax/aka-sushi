@@ -302,15 +302,17 @@ h1{font-size:clamp(2.4rem,5.2vw,4.15rem);font-weight:900;margin:1.3rem 0}
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:34px 34px;border-right:3px solid var(--lav);box-shadow:18px 0 34px rgba(20,27,52,.22);
   transform:translateX(-108%)}
-#lilyDrag.dragging .drag-sheet{animation:lilyDrag .92s cubic-bezier(.45,.05,.35,1) .06s forwards}
-.drag-lily{position:absolute;right:clamp(-28px,1.5vw,24px);bottom:7%;width:clamp(240px,34vw,350px);z-index:2;filter:drop-shadow(6px 8px 0 rgba(20,27,52,.18))}
-.drag-paw{position:absolute;right:clamp(150px,22vw,260px);z-index:2;font-size:1.15rem;opacity:0}
-.drag-paw.p1{bottom:26%} .drag-paw.p2{bottom:33%;right:clamp(205px,27vw,320px)} .drag-paw.p3{bottom:24%;right:clamp(260px,32vw,380px)}
-#lilyDrag.dragging .drag-paw{animation:pawFade .92s var(--ease) .06s forwards}
-#lilyDrag.dragging .drag-paw.p2{animation-delay:.16s}
-#lilyDrag.dragging .drag-paw.p3{animation-delay:.26s}
+#lilyDrag.dragging .drag-sheet{animation:lilyDrag 1.5s ease-in-out .1s forwards}
+.drag-lily{position:absolute;left:0;bottom:9%;width:clamp(300px,38vw,380px);z-index:3;transform:translateX(-115%);filter:drop-shadow(8px 10px 0 rgba(20,27,52,.28))}
+#lilyDrag.dragging .drag-lily{animation:lilyCross 1.5s ease-in-out .1s forwards}
+@keyframes lilyCross{from{transform:translateX(-115%)}to{transform:translateX(calc(100vw + 15%))}}
+.drag-paw{position:absolute;left:0;z-index:3;font-size:1.7rem;opacity:0;transform:translateX(-200%)}
+.drag-paw.p1{bottom:30%} .drag-paw.p2{bottom:38%} .drag-paw.p3{bottom:27%}
+#lilyDrag.dragging .drag-paw{animation:pawTrail 1.5s ease-in-out .28s forwards}
+#lilyDrag.dragging .drag-paw.p2{animation-delay:.45s}
+#lilyDrag.dragging .drag-paw.p3{animation-delay:.62s}
 @keyframes lilyDrag{from{transform:translateX(-108%)}to{transform:translateX(108%)}}
-@keyframes pawFade{0%{opacity:0;transform:translateY(6px) rotate(-12deg)}35%{opacity:.85}100%{opacity:0;transform:translateY(-4px) rotate(8deg)}}
+@keyframes pawTrail{0%{opacity:0;transform:translateX(-200%) rotate(-12deg)}18%{opacity:.95}82%{opacity:.95}100%{opacity:0;transform:translateX(calc(100vw + 60%)) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){#lilyDrag{display:none}}
 /* footer */
 footer{background:var(--navy);color:var(--paper);padding:2rem 0 1.8rem;border-top:1.5px solid var(--ink)}
@@ -483,7 +485,7 @@ em.accent,h1.identity .name{
   .dock a{color:var(--paper);text-decoration:none;font-family:var(--mono);font-size:.72rem;font-weight:600;
     padding:.65rem .72rem;border-radius:999px;min-height:2.6rem;display:flex;align-items:center;white-space:nowrap}
   .dock a.active{background:var(--lav);color:var(--ink)}
-  .drag-lily{width:238px;right:-18px;bottom:10%}
+  .drag-lily{width:min(320px,86vw);bottom:12%}
   body{padding-bottom:calc(5.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media (prefers-reduced-motion:reduce){

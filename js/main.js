@@ -269,8 +269,8 @@
     var token = ++dragToken;
     dragEl.classList.remove("dragging"); void dragEl.offsetWidth;
     dragEl.classList.add("dragging");
-    setTimeout(function(){ if(token === dragToken) applyRoute(page, parts); }, 470);
-    setTimeout(function(){ if(token === dragToken) dragEl.classList.remove("dragging"); }, 1010);
+    setTimeout(function(){ if(token === dragToken) applyRoute(page, parts); }, 800);
+    setTimeout(function(){ if(token === dragToken) dragEl.classList.remove("dragging"); }, 1700);
   }
   window.addEventListener("hashchange", route);
 
