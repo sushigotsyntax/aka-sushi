@@ -269,6 +269,28 @@
     var token = ++dragToken;
     dragEl.classList.remove("dragging"); void dragEl.offsetWidth;
     dragEl.classList.add("dragging");
+    /* Drive the sweep with WAAPI so it retriggers on every click even if
+       a stale stylesheet is cached; CSS keyframes remain as fallback. */
+    if(dragEl.animate){
+      dragEl.querySelectorAll(".drag-sheet,.drag-lily,.drag-paw").forEach(function(el){
+        el.getAnimations().forEach(function(a){ a.cancel(); });
+      });
+      var sheet = dragEl.querySelector(".drag-sheet");
+      var lily = dragEl.querySelector(".drag-lily");
+      if(sheet) sheet.animate(
+        [{transform:"translateX(-108%)"},{transform:"translateX(108%)"}],
+        {duration:1500, delay:100, easing:"ease-in-out", fill:"forwards"});
+      if(lily) lily.animate(
+        [{transform:"translateX(-115%)"},{transform:"translateX(calc(100vw + 15%))"}],
+        {duration:1500, delay:100, easing:"ease-in-out", fill:"forwards"});
+      dragEl.querySelectorAll(".drag-paw").forEach(function(paw, i){
+        paw.animate(
+          [{opacity:0, transform:"translateX(-200%) rotate(-12deg)"},
+           {opacity:.95, offset:.18}, {opacity:.95, offset:.82},
+           {opacity:0, transform:"translateX(calc(100vw + 60%)) rotate(8deg)"}],
+          {duration:1500, delay:280 + i*170, easing:"ease-in-out", fill:"forwards"});
+      });
+    }
     setTimeout(function(){ if(token === dragToken) applyRoute(page, parts); }, 800);
     setTimeout(function(){ if(token === dragToken) dragEl.classList.remove("dragging"); }, 1700);
   }
