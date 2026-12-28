@@ -19,7 +19,7 @@
       problem:"Banking software fails in the seams: a payment validated after posting, an audit trail that can’t reconstruct what happened, a duplicate submission that debits twice. Lilium Bank models those seams properly before features.",
       requirements:["Validation before ledger posting, always","Idempotent payment submission","One correlation ID across API, ledger and audit","Integrity enforced in Oracle, not just app code","Synthetic data only"],
       decisions:["Schema and PL/SQL carry the invariants, so no client can bypass them","Legacy + modern on purpose — COBOL beside Python, like real banks","Structured JSON logs; every error has a reason code"],
-      tests:["12 automated tests: balanced postings, idempotent replay, insufficient funds, overdraft limits, audit trail","Duplicate keys, zero/negative amounts and missing IBANs refused with reason codes"],
+      tests:["97 automated tests: balanced postings, atomicity and concurrency, idempotent replay, idempotent replay, insufficient funds, overdraft limits, audit trail","Duplicate keys, zero/negative amounts and missing IBANs refused with reason codes"],
       next:"Live demo at sushi-labs.onrender.com/lilium — move money as Lily Luu and watch the ledger balance. Slice 2: statements. Repo stays private for now. Free-tier hosting, so the first load may take ~1 min to wake."
     },
     "qalytics": {
@@ -33,7 +33,7 @@
       problem:"Dashboards show pass rates; release decisions need evidence. A green run with an open high-severity defect, an uncovered requirement, or missing defect data entirely should not read as \u201cready\u201d — and the verdict should say exactly why.",
       requirements:["Every gate rule reports observed value, threshold, outcome and reason","Missing evidence caps the verdict — missing is never treated as zero","Flaky tests, failure clusters and requirement coverage from the same evidence","Learning notes for new testers: fundamentals, test design, Jira, root-cause analysis"],
       decisions:["Explainable gate over a single health score — eight rules, no black box","Standard-library-only engine: nothing to install, nothing to break","Skipped tests excluded from pass rate and gated separately, honestly"],
-      tests:["76 automated tests over ingest, metrics, gate rules and report output","Sample evidence set with a worked CONDITIONAL verdict, flaky tests and an uncovered requirement"],
+      tests:["84 automated tests over ingest, metrics, gate rules and report output","Sample evidence set with a worked CONDITIONAL verdict, flaky tests and an uncovered requirement"],
       next:"Live demo at sushi-labs.onrender.com/qalytics — upload evidence or run the sample set. Free-tier hosting, so the first load may take ~1 min to wake."
     },
     "mxscope": {
@@ -47,7 +47,7 @@
       problem:"The same message can be valid under one scheme and invalid under another, and the rulebooks keep moving — CBPR+ releases, EPC rulebook versions, postal-address deadlines. A validator that cannot name the rulebook it checked against is only half an answer.",
       requirements:["Eleven message types across the lifecycle: initiation, clearing, status, cover, statements","Scheme profiles — generic, SEPA, SEPA Instant, cross-border — auto-detected or chosen","Every finding cites its rule and source rulebook, with a fix hint","A message guide: what each MX message is for, who sends it, its MT equivalent"],
       decisions:["Documented business-rule subset, honestly scoped — not official XSD or scheme certification","Postal-address rules track the real timeline: hybrid is live, unstructured removal deferred, so it warns instead of failing","Decimal control sums and IBAN mod-97 — money and identifiers checked exactly"],
-      tests:["118 automated tests across 65 rules, profiles and provenance output","Worked demo: one pacs.008 valid cross-border, invalid under SEPA — same message, different rulebook"],
+      tests:["123 automated tests across 65 rules, profiles and provenance output","Worked demo: one pacs.008 valid cross-border, invalid under SEPA — same message, different rulebook"],
       next:"Live demo at sushi-labs.onrender.com/mxscope — paste a message or pick a sample. Free-tier hosting, so the first load may take ~1 min to wake."
     },
     "bankapiscope": {
@@ -61,7 +61,7 @@
       problem:"Open Banking failures live in the flow, not the endpoint: a consent that expired, SCA denied, an AIS token used to initiate a payment, a retried request that debits twice. You cannot practise those against a real bank — so BankApiScope ships the bank.",
       requirements:["Consent lifecycle and SCA simulation, approve and deny paths both first-class","AIS accounts, balances and paginated transactions; PIS initiation through to status","Idempotency keys: a replay returns the original payment, never a second debit","Structured Berlin Group-style errors with codes a tester can assert on","Learning notes: PSD2, consent and SCA, AIS, PIS, negative and contract testing"],
       decisions:["Honestly scoped mock — Berlin Group-inspired, not conformant; no mTLS/QWAC or request signing, and the docs say so","The mock bank is Lilium Bank (fictional BIC LILMDEFFXXX), so the four demos share one world","Test evidence emits JUnit XML that QAlytics can ingest — the tools connect"],
-      tests:["59 automated tests: happy paths, negative/security matrix, idempotency and OpenAPI contract checks","Guided demo shows real request/response JSON at every step, including the failure paths"],
+      tests:["72 automated tests: happy paths, negative/security matrix, idempotency and OpenAPI contract checks","Guided demo shows real request/response JSON at every step, including the failure paths"],
       next:"Live demo at sushi-labs.onrender.com/bankapiscope — run the consent-to-payment flow, then deny SCA and watch it refuse. Free-tier hosting, so the first load may take ~1 min to wake."
     },
     "nine-lives-bookshelf": {
