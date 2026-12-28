@@ -167,7 +167,7 @@ h1{font-size:clamp(2.4rem,5.2vw,4.15rem);font-weight:900;margin:1.3rem 0}
   border-bottom:none;border-radius:12px 22px 0 0;background:var(--lav-soft);transition:transform .3s var(--spring);white-space:nowrap}
 .folder:hover .tab-label{transform:translateY(-4px)}
 .f-paper .tab-label{background:var(--pink-soft)} .f-pocket .tab-label{background:var(--mint-soft)} .f-lab .tab-label{background:var(--butter)}
-.f-qalytics .tab-label{background:var(--mint-soft)} .f-mxscope .tab-label{background:var(--lav-soft)} .f-bankapiscope .tab-label{background:var(--butter)}
+.f-flagged .tab-label{background:#F6C6B8} .f-qalytics .tab-label{background:var(--mint-soft)} .f-mxscope .tab-label{background:var(--lav-soft)} .f-bankapiscope .tab-label{background:var(--butter)}
 .case-logo{display:block;width:56px;height:56px;border-radius:14px;margin:.15rem 0 .9rem;position:relative;z-index:0}
 .folder .status-pill{margin-bottom:1rem;position:relative;z-index:1}
 .case-head .label{margin-bottom:.9rem}

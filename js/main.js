@@ -60,12 +60,25 @@
       diagram:["TPP auth","Consent","SCA approve / deny","AIS accounts","PIS payment + status"],
       problem:"Open Banking failures live in the flow, not the endpoint: a consent that expired, SCA denied, an AIS token used to initiate a payment, a retried request that debits twice. You cannot practise those against a real bank — so BankApiScope ships the bank.",
       requirements:["Consent lifecycle and SCA simulation, approve and deny paths both first-class","AIS accounts, balances and paginated transactions; PIS initiation through to status","Idempotency keys: a replay returns the original payment, never a second debit","Structured Berlin Group-style errors with codes a tester can assert on","Learning notes: PSD2, consent and SCA, AIS, PIS, negative and contract testing"],
-      decisions:["Honestly scoped mock — Berlin Group-inspired, not conformant; no mTLS/QWAC or request signing, and the docs say so","The mock bank is Lilium Bank (fictional BIC LILMDEFFXXX), so the four demos share one world","Test evidence emits JUnit XML that QAlytics can ingest — the tools connect"],
+      decisions:["Honestly scoped mock — Berlin Group-inspired, not conformant; no mTLS/QWAC or request signing, and the docs say so","The mock bank is Lilium Bank (fictional BIC LILMDEFFXXX), so the five demos share one world","Test evidence emits JUnit XML that QAlytics can ingest — the tools connect"],
       tests:["76 automated tests: happy paths, negative/security matrix, idempotency and OpenAPI contract checks","Guided demo shows real request/response JSON at every step, including the failure paths"],
       next:"Live demo at sushi-labs.onrender.com/bankapiscope — run the consent-to-payment flow, then deny SCA and watch it refuse. Free-tier hosting, so the first load may take ~1 min to wake."
     },
+    "flagged": {
+      tab:"PROJECT 05 · LIVE DEMO · GAME", cls:"f-flagged", title:"Flagged!", logo:"assets/flagged-logo.svg",
+      status:"Live demo · browser game", statusCls:"built",
+      demo:"https://sushi-labs.onrender.com/flagged",
+      one:"An AML alert-triage browser game at fictional Lilium Bank: you are the L1 transaction-monitoring analyst, working 12 synthetic alerts against the shift clock — Clear, Request information, or Escalate.",
+      stack:"Vanilla JS · embedded JSON case pack · explainable scoring · Bottle hosting at Sushi Labs",
+      diagram:["Alert fires","Profile vs pattern","Investigate evidence","Clear / RFI / Escalate","QA review"],
+      problem:"Transaction-monitoring rules fire on innocent life events as often as on laundering typologies — a house deposit and structuring can look similar to a rule. Flagged! teaches the analyst's real job: context against the customer profile, not \u201cbig amount = criminal\u201d.",
+      requirements:["12 deterministic synthetic cases, balanced 4 clear / 4 request-info / 4 escalate","Evidence checks cost shift-clock seconds — investigation is a trade-off, not free","Every verdict explained in plain English, with the typology or the innocent explanation named","Synthetic data only; thresholds illustrative, never a universal reporting rule"],
+      decisions:["Explainable scoring over a black-box grade: clearing suspicious costs most, over-escalating innocent customers costs too","Streak combos and three difficulties (Trainee / Analyst / MLRO mode) for replay, grades as % of mode maximum","Case pack is embedded JSON, so tests parse exactly what ships — every case defensible from its clues"],
+      tests:["Case-pack tests in the Sushi Labs suite (81 tests): 4/4/4 disposition balance, key evidence and explanation on every case, combo/max-score maths per difficulty","Perfect Analyst shift scores 1620/1620; clearing everything floors at 0 — both verified in browser playthroughs"],
+      next:"Live at sushi-labs.onrender.com/flagged — work a shift, mind the streak, and remember Lily supervises but he is not the MLRO. Free-tier hosting, so the first load may take ~1 min to wake."
+    },
     "nine-lives-bookshelf": {
-      tab:"PROJECT 05", cls:"f-paper", title:"Nine Lives Bookshelf",
+      tab:"PROJECT 06", cls:"f-paper", title:"Nine Lives Bookshelf",
       status:"Live app", statusCls:"built",
       demo:"https://nine-lives-bookshelf.onrender.com",
       code:"https://github.com/sushigotsyntax/nine-lives-bookshelf",
@@ -79,7 +92,7 @@
       next:"Live at nine-lives-bookshelf.onrender.com — create an account and shelve a book by cover photo. Free-tier hosting, so the first load may take ~1 min to wake. Next: trimming the leftover CSS theme layer and richer shelf views."
     },
     "pocket-server": {
-      tab:"PROJECT 06", cls:"f-pocket", title:"Pocket Server",
+      tab:"PROJECT 07", cls:"f-pocket", title:"Pocket Server",
       status:"Homelab system", statusCls:"homelab",
       one:"A personal homelab on a Motorola Moto G60 in Termux — Python/Bottle services with a dashboard, monitoring and ops controls, run like production in miniature.",
       stack:"Python · Bottle · Termux · Monitoring · Ops controls",
@@ -91,7 +104,7 @@
       next:"Observability: health checks, restart recovery, and alerting that signals real failures — never noise."
     },
     "lab": {
-      tab:"PROJECT 07", cls:"f-lab", title:"The Lab",
+      tab:"PROJECT 08", cls:"f-lab", title:"The Lab",
       status:"Experiment series", statusCls:"lab",
       one:"A series of focused experiments — message mapping, API integration, repayment logic — each scoped tightly and documented as a standalone artefact.",
       stack:"ISO 20022 · SEPA · PSD2 · APIs · QA analytics",
@@ -103,7 +116,7 @@
       next:"MT-to-MX field mapping, lossy fields highlighted — exactly where migrations quietly break."
     }
   };
-  var ORDER = ["lilium-bank","qalytics","mxscope","bankapiscope","nine-lives-bookshelf","pocket-server","lab"];
+  var ORDER = ["lilium-bank","qalytics","mxscope","bankapiscope","flagged","nine-lives-bookshelf","pocket-server","lab"];
 
   /* build folder cards on Work page */
   var list = document.getElementById("folderList");
