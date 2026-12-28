@@ -11,7 +11,7 @@
   var CASES = {
     "lilium-bank": {
       tab:"★ PROJECT 01 · FLAGSHIP · LIVE DEMO", cls:"f-lilium", title:"Lilium Bank", logo:"assets/lilium-logo.svg?v=3",
-      status:"Live demo · slices 1–2", statusCls:"built",
+      status:"Live demo · slices 1–3", statusCls:"built",
       demo:"https://sushi-labs.onrender.com/lilium",
       one:"A fictional universal bank designed requirements-first and database-first. Slice 1 is live: customers, accounts and transfers on a double-entry ledger where balances are derived, never stored.",
       stack:"Python · Bottle · Jinja2 · Apache + mod_wsgi · Oracle PL/SQL · Redis · Docker · COBOL",
